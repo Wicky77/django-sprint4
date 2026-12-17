@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}
+  Наши правила
+{% endblock %}
+{% block content %}
+  <div class="col d-flex justify-content-center">
+    <div class="card" style="width: 40rem;">
+      <div class="card-header">
+        Правила сайта
+      </div>
+      <div class="card-body">
+        {% for rule in rules %}
+          <p>
+            <b>{{ rule.title }}.</b> {{ rule.text }}
+          </p>
+        {% empty %}
+          <p>Правила сайта пока не добавлены.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+{% endblock %}
